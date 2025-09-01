@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caylub Corzine - In-Season Program</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap');
+  
+  :root { 
+    --black: #1A1A1A;
+    --yellow: #F5C842;
+    --gold: #FFD700;
+    --white: #FFFFFF;
+    --gray: #B0B0B0;
+    --dark-gray: #2A2A2A;
+    --border: #3A3A3A;
+    --green: #4CAF50;
+    --red: #FF5722;
+    --blue: #4A90E2;
+    --shadow: rgba(0,0,0,0.5);
+    --glow: rgba(245, 200, 66, 0.5);
+  }
+  
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      radial-gradient(circle at 20% 50%, rgba(245, 200, 66, 0.03) 0%, transparent 50%),
+      radial-gradient(circle at 80% 50%, rgba(245, 200, 66, 0.03) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 1;
+  }
+  
+  /* Header */
+  header {
+    background: linear-gradient(135deg, var(--dark-gray) 0%, #1f1f1f 100%);
+    padding: 20px;
+    border-bottom: 3px solid var(--yellow);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 10px 30px var(--shadow);
+  }
+  
+  .header-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+  }
+  
+  .logo-wrapper {
+    flex-shrink: 0;
+  }
+  
+  .logo-wrapper img {
+    width: 150px;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+    filter: drop-shadow(0 0 25px var(--yellow)) brightness(1.15);
+    animation: logoGlow 3s ease-in-out infinite alternate;
+  }
+  
+  @keyframes logoGlow {
+    0% {
+      filter: drop-shadow(0 0 20px var(--yellow)) brightness(1.1);
+    }
+    100% {
+      filter: drop-shadow(0 0 40px var(--gold)) drop-shadow(0 0 60px var(--yellow)) brightness(1.25);
+    }
+  }
+  
+  .athlete-details {
+    border-left: 3px solid var(--yellow);
+    padding-left: 30px;
+  }
+  
+  .athlete-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5em;
+    color: var(--yellow);
+    letter-spacing: 2px;
+    text-shadow: 0 0 25px var(--glow);
+  }
+  
+  .athlete-meta {
+    color: var(--gray);
+    font-size: 1em;
+    margin-top: 5px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  
+  /* Navigation */
+  nav {
+    background: rgba(42, 42, 42, 0.98);
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 93px;
+    z-index: 999;
+    backdrop-filter: blur(10px);
+  }
+  
+  .nav-wrapper {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 5px;
+  }
+  
+  .nav-wrapper::-webkit-scrollbar {
+    height: 6px;
+  }
+  
+  .nav-wrapper::-webkit-scrollbar-track {
+    background: var(--dark-gray);
+  }
+  
+  .nav-wrapper::-webkit-scrollbar-thumb {
+    background: var(--yellow);
+    border-radius: 3px;
+  }
+  
+  .nav-btn {
+    font-family: 'Bebas Neue', sans-serif;
+    background: var(--dark-gray);
+    color: var(--gray);
+    border: 2px solid var(--border);
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-size: 1.15em;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+  }
+  
+  .nav-btn:hover {
+    background: rgba(245, 200, 66, 0.15);
+    border-color: var(--yellow);
+    color: var(--white);
+    transform: translateY(-2px);
+  }
+  
+  .nav-btn.active {
+    background: var(--yellow);
+    color: var(--black);
+    border-color: var(--yellow);
+    font-weight: bold;
+    box-shadow: 0 0 20px var(--glow);
+  }
+  
+  /* Main Content */
+  main {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    position: relative;
+    z-index: 2;
+  }
+  
+  .tab-content {
+    display: none;
+    animation: fadeIn 0.5s ease;
+  }
+  
+  .tab-content.active {
+    display: block;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  /* Cards */
+  .card {
+    background: linear-gradient(135deg, var(--dark-gray) 0%, #222 100%);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 30px;
+    margin-bottom: 30px;
+    position: relative;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+    transition: transform 0.3s ease;
+  }
+  
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6), 0 0 20px rgba(245, 200, 66, 0.1);
+  }
+  
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--yellow), transparent);
+    border-radius: 15px 15px 0 0;
+  }
+  
+  .card-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2em;
+    color: var(--yellow);
+    margin-bottom: 25px;
+    letter-spacing: 2px;
+    text-shadow: 0 0 20px var(--glow);
+  }
+  
+  /* Day Cards */
+  .day-card {
+    background: rgba(0,0,0,0.5);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+  }
+  
+  .day-card:hover {
+    border-color: var(--yellow);
+    box-shadow: 0 0 20px rgba(245, 200, 66, 0.1);
+  }
+  
+  .day-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid var(--border);
+  }
+  
+  .day-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8em;
+    color: var(--yellow);
+    letter-spacing: 1px;
+  }
+  
+  .day-type {
+    background: var(--yellow);
+    color: var(--black);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.9em;
+    font-weight: bold;
+    text-transform: uppercase;
+  }
+  
+  /* Stats Grid */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin: 30px 0;
+  }
+  
+  .stat-box {
+    background: rgba(0,0,0,0.4);
+    border: 2px solid var(--yellow);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+  
+  .stat-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(245, 200, 66, 0.2);
+  }
+  
+  .stat-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5em;
+    color: var(--yellow);
+    text-shadow: 0 0 15px var(--glow);
+  }
+  
+  .stat-label {
+    color: var(--gray);
+    font-size: 0.9em;
+    margin-top: 5px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  
+  /* Exercise Sections */
+  .exercise-section {
+    margin-bottom: 25px;
+  }
+  
+  .section-title {
+    color: var(--gold);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4em;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .section-title::before {
+    content: '';
+    width: 4px;
+    height: 20px;
+    background: var(--yellow);
+    border-radius: 2px;
+  }
+  
+  .exercise-item {
+    background: rgba(245, 200, 66, 0.05);
+    border-left: 3px solid var(--yellow);
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  
+  .exercise-item:hover {
+    background: rgba(245, 200, 66, 0.1);
+    transform: translateX(5px);
+  }
+  
+  .exercise-name {
+    color: var(--white);
+    font-weight: 500;
+    flex: 1;
+    min-width: 200px;
+  }
+  
+  .exercise-details {
+    color: var(--yellow);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1em;
+    letter-spacing: 1px;
+    min-width: 100px;
+  }
+  
+  /* Lists */
+  ul {
+    list-style: none;
+    padding-left: 0;
+  }
+  
+  li {
+    position: relative;
+    padding-left: 25px;
+    margin-bottom: 10px;
+    color: var(--white);
+  }
+  
+  li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--yellow);
+    font-weight: bold;
+  }
+  
+  /* Info Boxes */
+  .info-box {
+    background: linear-gradient(135deg, rgba(245, 200, 66, 0.1) 0%, rgba(255, 215, 0, 0.05) 100%);
+    border: 1px solid rgba(245, 200, 66, 0.3);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px 0;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  }
+  
+  .info-box h3 {
+    color: var(--yellow);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5em;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  }
+  
+  .warning-box {
+    background: linear-gradient(135deg, rgba(255, 87, 34, 0.1) 0%, rgba(255, 87, 34, 0.05) 100%);
+    border: 1px solid var(--red);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px 0;
+  }
+  
+  .warning-box h3 {
+    color: var(--red);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5em;
+    margin-bottom: 10px;
+  }
+  
+  /* Nutrition Grid */
+  .meal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+  }
+  
+  .meal-card {
+    background: rgba(0,0,0,0.3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+  }
+  
+  .meal-time {
+    color: var(--yellow);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3em;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  }
+  
+  .meal-content {
+    color: var(--white);
+    line-height: 1.6;
+  }
+  
+  .success-box {
+    background: linear-gradient(135deg, rgba(76, 175, 80, 0.1) 0%, rgba(76, 175, 80, 0.05) 100%);
+    border: 1px solid var(--green);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px 0;
+  }
+  
+  .success-box h3 {
+    color: var(--green);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5em;
+    margin-bottom: 10px;
+  }
+  
+  /* Mobile Responsive */
+  @media (max-width: 768px) {
+    .header-content {
+      flex-direction: column;
+      text-align: center;
+      gap: 20px;
+    }
+    
+    .logo-wrapper img {
+      width: 120px;
+    }
+    
+    .athlete-details {
+      border-left: none;
+      border-top: 3px solid var(--yellow);
+      padding-left: 0;
+      padding-top: 20px;
+    }
+    
+    .athlete-name {
+      font-size: 2em;
+    }
+    
+    nav {
+      top: 180px;
+    }
+    
+    .stats-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    
+    .day-header {
+      flex-direction: column;
+      text-align: center;
+      gap: 10px;
+    }
+    
+    .exercise-item {
+      flex-direction: column;
+      text-align: center;
+      gap: 8px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="header-content">
+    <div class="logo-wrapper">
+      <img src="vlvl16x9.png" alt="VLV Logo">
+    </div>
+    <div class="athlete-details">
+      <div class="athlete-name">CAYLUB CORZINE</div>
+      <div class="athlete-meta">280 LB • IN-SEASON PROGRAM • WIN YOUR JOB BACK • PROTECT NECK/BACK</div>
+    </div>
+  </div>
+</header>
+
+<!-- Navigation -->
+<nav>
+  <div class="nav-wrapper">
+    <button class="nav-btn active" onclick="showTab('overview')">OVERVIEW</button>
+    <button class="nav-btn" onclick="showTab('weekly')">WEEK MAP</button>
+    <button class="nav-btn" onclick="showTab('game-week')">GAME WEEK</button>
+    <button class="nav-btn" onclick="showTab('nutrition')">NUTRITION</button>
+    <button class="nav-btn" onclick="showTab('daily-anchors')">DAILY ANCHORS</button>
+    <button class="nav-btn" onclick="showTab('bulletproofing')">BULLETPROOFING</button>
+    <button class="nav-btn" onclick="showTab('extra-work')">EXTRA WORK</button>
+    <button class="nav-btn" onclick="showTab('game-day')">GAME DAY</button>
+  </div>
+</nav>
+
+<!-- Main Content -->
+<main>
+
+  <!-- Overview Tab -->
+  <div class="tab-content active" id="overview">
+    <div class="card">
+      <h2 class="card-title">ATHLETE PROFILE</h2>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-value">280 LB</div>
+          <div class="stat-label">Current Weight</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">295 LB</div>
+          <div class="stat-label">Target Weight</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">SATURDAY</div>
+          <div class="stat-label">Game Day</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">MON + THU</div>
+          <div class="stat-label">Team Lifts</div>
+        </div>
+      </div>
+      
+      <div class="success-box">
+        <h3>PRIMARY GOALS</h3>
+        <ul>
+          <li>Get cleared for full contact</li>
+          <li>Keep neck/back healthy and happy</li>
+          <li>Win your starting job back</li>
+          <li>Add pop and power off the line</li>
+          <li>Improve pass protection technique</li>
+          <li>Finish strong in the run game</li>
+        </ul>
+      </div>
+      
+      <div class="warning-box">
+        <h3>INJURY MANAGEMENT</h3>
+        <ul>
+          <li>Previous neck/back issues - prioritize neutral spine</li>
+          <li>If pain pops up, switch to mid-range isometrics 30-45s</li>
+          <li>No grinding reps - stop with 2-3 reps in tank</li>
+          <li>Keep loaded spine work after practice, not before</li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="card">
+      <h2 class="card-title">KEY TRAINING TERMS</h2>
+      <ul>
+        <li><strong style="color: var(--yellow);">RPE:</strong> Rate of Perceived Exertion. RPE 7 = ~3 reps left. RPE 10 = max</li>
+        <li><strong style="color: var(--yellow);">CNS:</strong> Your explosiveness system - central nervous system</li>
+        <li><strong style="color: var(--yellow);">Tempo 3-1-2:</strong> 3 seconds down, 1 second pause, 2 seconds up</li>
+        <li><strong style="color: var(--yellow);">Volume:</strong> Sets × Reps × Weight | <strong style="color: var(--yellow);">Intensity:</strong> % of max</li>
+      </ul>
+    </div>
+    
+    <div class="card">
+      <h2 class="card-title">AUTO-ADJUST RULES (READ DAILY)</h2>
+      <ul>
+        <li><strong style="color: var(--red);">Sleep < 8.5 hr:</strong> Drop intensity 15%, add 20-30 min nap</li>
+        <li><strong style="color: var(--red);">New pain:</strong> Remove triggers, use isometric at pain-free angle 30-45s</li>
+        <li><strong style="color: var(--red);">Stress 5:</strong> Full recovery day, breathwork twice, easy walk + mobility only</li>
+        <li><strong style="color: var(--red);">Weight swing > 5 lb:</strong> Drink more, add carbs with salt</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Weekly Program Tab -->
+  <div class="tab-content" id="weekly">
+    <div class="card">
+      <h2 class="card-title">WEEK MAP (ANCHORED TO SATURDAY GAME)</h2>
+      
+      <div class="info-box">
+        <h3>WEEKLY STRUCTURE</h3>
+        <ul>
+          <li><strong>Monday = Game+2 Reload</strong> (Team lift)</li>
+          <li><strong>Tuesday = Extra Day</strong> (Game-4)</li>
+          <li><strong>Wednesday = Game-3 Heavy Neural</strong> (No team lift, neural micro-dose)</li>
+          <li><strong>Thursday = Game-2 Speed</strong> (Team lift)</li>
+          <li><strong>Friday = Game-1 Activation Only</strong></li>
+          <li><strong>Saturday = GAME DAY</strong></li>
+          <li><strong>Sunday = Game+1 Recovery</strong></li>
+        </ul>
+      </div>
+      
+      <div class="card">
+        <h2 class="card-title">VLV DAILY FLOW (USE THIS EVERY DAY)</h2>
+        <ul>
+          <li><strong style="color: var(--yellow);">Pre-practice 30 min:</strong> Breathwork + VLV Daily Vault + focus cues</li>
+          <li><strong style="color: var(--yellow);">Post-practice 60 min:</strong> VLV OL Drills 15 min (pick 2), then eat, then breathwork + mobility only</li>
+          <li><strong style="color: var(--yellow);">Weight room:</strong> Team lift = main work. Then our Extra Work 10-15 min</li>
+          <li><strong style="color: var(--yellow);">Optional 20 min:</strong> Bulletproofing block tab</li>
+          <li><strong style="color: var(--yellow);">Locker room on game day:</strong> Visualization + activation breathwork</li>
+        </ul>
+        <p style="color: var(--gray); margin-top: 15px; font-style: italic;">"YouTube demos first. DM VLV if confused."</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Week Tab -->
+  <div class="tab-content" id="game-week">
+    <div class="card">
+      <h2 class="card-title">GAME WEEK TRAINING</h2>
+      
+      <!-- Monday -->
+      <div class="day-card">
+        <div class="day-header">
+          <div class="day-title">MONDAY - GAME+2 RELOAD</div>
+          <div class="day-type">Team Lift Day</div>
+        </div>
+        
+        <div class="exercise-section">
+          <div class="section-title">PRACTICE</div>
+          <ul>
+            <li>Pre: Daily Vault</li>
+            <li>Post: OL Drills 15 min - Strike timing & aim, Inside-counter recovery, Run-block footwork</li>
+          </ul>
+        </div>
+        
+        <div class="exercise-section">
+          <div class="section-title">WEIGHT ROOM (TEAM)</div>
+          <ul>
+            <li>Do team total body workout</li>
+            <li>Keep RPE ~7-8 (not maximal)</li>
+          </ul>
+        </div>
+        
+        <div class="exercise-section">
+          <div class="section-title">OUR EXTRA WORK (10-15 MIN)</div>
+          <ul>
+            <li><strong>A + C:</strong> Posterior chain + Upper armor</li>
+          </ul>
+        </div>
+        
+        <div class="exercise-section">
+          <div class="section-title">BULLETPROOFING</div>
+          <ul>
+            <li><strong>Block B:</strong> Low back + Core</li>
+          </ul>
+        </div>
+        
+        <div class="exercise-section">
+          <div class="section-title">CONDITIONING (OPTIONAL)</div>
+          <div class="exercise-item">
+            <span class="exercise-name">Sled Burst</span>
+            <span class="exercise-details">6-8s × 6, rest 60s</span>
+          </div>
+        </div>
+        
+        <div class="exercise-section">
+          <div class="section-title">BREATHWORK</div>
+          <ul>
+            <li>4-4-8 downshifts 5 min at night</li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- Tuesday -->
+      <div class="day-card">
+        <div class="day-header">
+          <div class="day-title">TUESDAY - EXTRA DAY (GAME-4)</div>
+          <div class="day-type">Intense Practice</div>
+        </div>
+        
+        <div class="exercise-section">
+          <div class="section-title">PRACTICE</div>
+          <ul>
+            <li>Intense practice day</li>
+            <li>Pre: Vault</li>
+            <li>Post: OL Drills 15 min (same menu as Monday)</li>
+          </ul>
+        </div>
+        
+        <div class="exercise-section">
+          <div class="section-title">WEIGHT ROOM</div>
+          <ul>
+            <li>No heavy work today</li>
+          </ul>
+        </div>
+        
+        <div class="exercise-section">
+          <div class="section-title">OPTIONAL FIELD CONDITIONING</div>
+          <div class="exercise-item">
+            <span class="exercise-name">Field Bursts</span>
+            <span class="exercise-details">6-8s × 2 sets of 6, rest 60-75s</span>
+          </div>
+        </div>
+        
+        <div class="exercise-section">
+          <div class="section-title">BULLETPROOFING</div>
+          <ul>
+            <li><strong>Block C:</strong> Ankle/Hip ER</li>
+          </ul>
+        </div>
+        
+        <div class="exercise-section">
+          <div class="section-title">BREATHWORK</div>
+          <ul>
+            <li>6-2-6 nasal for focus 5 min pre</li>
+            <li>4-7-8 at night</li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- Wednesday -->
+      <div class="day-card">
+        <div class="day-header">
+          <div class="day-title">WEDNESDAY - GAME-3 HEAVY NEURAL</div>
+          <div class="day-type">Neural Micro-dose</div>
+        </div>
+        
+        <div class="exercise-section">
+          <div class="section-title">PRACTICE</div>
+          <ul>
+            <li>Intense practice</li>
+            <li>Pre: Vault</li>
+          </ul>
+        </div>
+        
+        <div class="exercise-section">
+          <div class="section-title">NEURAL MICRO-DOSE (10-12 MIN AFTER PRACTICE)</div>
+          <div class="exercise-item">
+            <span class="exercise-name">Box Jump</span>
+            <span class="exercise-details">3×3 (full rest)</span>
+          </div>
+          <div class="exercise-item">
+            <span class="exercise-name">Med Ball Scoop or Chest Pass</span>
+            <span class="exercise-details">4×3</span>
+          </div>
+          <div class="exercise-item">
+            <span class="exercise-name">Isometric Mid-Thigh Pull vs Rack</span>
+            <span class="exercise-details">3×10s @ RPE 8</span>
+          </div>
+        </div>
+        
+        <div class="exercise-section">
+          <div class="section-title">OUR EXTRA WORK</div>
+          <ul>
+            <li><strong>D + A:</strong> Power + Posterior chain (keep crisp, stop far from fatigue)</li>
+          </ul>
+        </div>
+        
+        <div class="exercise-section">
+          <div class="section-title">BULLETPROOFING</div>
+          <ul>
+            <li><strong>Block A:</strong> Neck + T-spine</li>
+          </ul>
+        </div>
+        
+        <div class="exercise-section">
+          <div class="section-title">BREATHWORK</div>
+          <ul>
+            <li>1× "double inhale, long exhale" for 2-3 min pre</li>
+            <li>10 min downshift at night</li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- Thursday -->
+      <div class="day-card">
+        <div class="day-header">
+          <div class="day-title">THURSDAY - GAME-2 SPEED</div>
+          <div class="day-type">Team Lift - Speed Focus</div>
+        </div>
+        
+        <div class="exercise-section">
+          <div class="section-title">PRACTICE</div>
+          <ul>
+            <li>Light/walkthrough</li>
+            <li>Pre: Activation breathwork + Vault</li>
+          </ul>
+        </div>
+        
+        <div class="exercise-section">
+          <div class="section-title">WEIGHT ROOM (TEAM)</div>
+          <ul>
+            <li>Speed-strength focus</li>
+            <li>Bar speed fast, RPE 6-7</li>
+          </ul>
+        </div>
+        
+        <div class="exercise-section">
+          <div class="section-title">OUR EXTRA WORK</div>
+          <ul>
+            <li><strong>B + C:</strong> Core + Upper armor (light)</li>
+          </ul>
+        </div>
+        
+        <div class="exercise-section">
+          <div class="section-title">BULLETPROOFING</div>
+          <ul>
+            <li><strong>Block C:</strong> Ankle/Hip ER</li>
+          </ul>
+        </div>
+        
+        <div class="exercise-section">
+          <div class="section-title">BREATHWORK</div>
+          <ul>
+            <li>2-3 min fast nasal pre lift</li>
+            <li>5 min downshift later</li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- Friday -->
+      <div class="day-card">
+        <div class="day-header">
+          <div class="day-title">FRIDAY - GAME-1 ACTIVATION ONLY</div>
+          <div class="day-type">Pre-Game Prep</div>
+        </div>
+        
+        <div class="exercise-section">
+          <div class="section-title">PRACTICE</div>
+          <ul>
+            <li>Walkthrough only</li>
+            <li>Pre: Box Breathing + Vault</li>
+            <li>Post: Light mobility</li>
+          </ul>
+        </div>
+        
+        <div class="exercise-section">
+          <div class="section-title">WEIGHT ROOM</div>
+          <ul>
+            <li>None today</li>
+          </ul>
+        </div>
+        
+        <div class="exercise-section">
+          <div class="section-title">BULLETPROOFING</div>
+          <ul>
+            <li>10-12 min only</li>
+            <li>Pick Block A or C</li>
+          </ul>
+        </div>
+        
+        <div class="exercise-section">
+          <div class="section-title">BREATHWORK</div>
+          <ul>
+            <li>Box 4-4-4-4 for 5-8 min</li>
+            <li>Guided Visualization at night</li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- Sunday -->
+      <div class="day-card">
+        <div class="day-header">
+          <div class="day-title">SUNDAY - GAME+1 RECOVERY</div>
+          <div class="day-type">Active Recovery</div>
+        </div>
+        
+        <div class="exercise-section">
+          <div class="section-title">WORK</div>
+          <ul>
+            <li>Restorative breathwork + mobility</li>
+          </ul>
+        </div>
+        
+        <div class="exercise-section">
+          <div class="section-title">OPTIONAL WEIGHTS (30 MIN)</div>
+          <ul>
+            <li>Blood-flow work only, RPE 5-6</li>
+            <li>Bike 8-10 min</li>
+            <li>Machine rows 3×12</li>
+            <li>Leg press 3×12 (slow)</li>
+            <li>Light ham curl 3×15</li>
+            <li>Band face pulls 2×25</li>
+          </ul>
+        </div>
+        
+        <div class="exercise-section">
+          <div class="section-title">BULLETPROOFING</div>
+          <ul>
+            <li><strong>Block B:</strong> Low back + Core</li>
+          </ul>
+        </div>
+        
+        <div class="exercise-section">
+          <div class="section-title">BREATHWORK</div>
+          <ul>
+            <li>Long exhales 8-10 min</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nutrition Tab -->
+  <div class="tab-content" id="nutrition">
+    <div class="card">
+      <h2 class="card-title">NUTRITION PROTOCOLS</h2>
+      
+      <div class="info-box">
+        <h3>DAILY TARGETS</h3>
+        <ul>
+          <li><strong>Protein:</strong> ~280g/day (1g/lb) split in 5-6 feedings</li>
+          <li><strong>Hydration:</strong> ~168 oz/day baseline (0.6 oz/lb) + 150% of sweat loss</li>
+          <li><strong>Weight Goal:</strong> 280 lb → 295 lb in-season</li>
+          <li><strong>Allergy Alert:</strong> Avoid walnuts and sunflower seeds</li>
+        </ul>
+      </div>
+      
+      <!-- Monday/Thursday High Carb -->
+      <div class="day-card">
+        <div class="day-header">
+          <div class="day-title">MONDAY (GAME+2) - HIGH CARBS</div>
+          <div class="day-type">Team Lift Day</div>
+        </div>
+        
+        <div class="meal-grid">
+          <div class="meal-card">
+            <div class="meal-time">BREAKFAST (2-3 HR PRE-CLASS)</div>
+            <div class="meal-content">4 eggs, potatoes, fruit, 16 oz milk</div>
+          </div>
+          <div class="meal-card">
+            <div class="meal-time">SNACK 1 (90 MIN PRE-LIFT)</div>
+            <div class="meal-content">Greek yogurt + granola + honey</div>
+          </div>
+          <div class="meal-card">
+            <div class="meal-time">LUNCH</div>
+            <div class="meal-content">Rice bowl with double meat, beans, salsa, cheese</div>
+          </div>
+          <div class="meal-card">
+            <div class="meal-time">SNACK 2 (POST-LIFT)</div>
+            <div class="meal-content">40g whey in milk + banana</div>
+          </div>
+          <div class="meal-card">
+            <div class="meal-time">DINNER</div>
+            <div class="meal-content">Beef taco plate or chicken pasta, veggies, olive oil</div>
+          </div>
+        </div>
+        <p style="color: var(--gray); margin-top: 15px;">Catalyte during practice. Salt food. Supps = daily anchors.</p>
+      </div>
+      
+      <!-- Tuesday Medium Carb -->
+      <div class="day-card">
+        <div class="day-header">
+          <div class="day-title">TUESDAY (GAME-4) - MEDIUM CARBS</div>
+          <div class="day-type">Extra Day</div>
+        </div>
+        
+        <div class="meal-grid">
+          <div class="meal-card">
+            <div class="meal-time">BREAKFAST</div>
+            <div class="meal-content">Oats in milk + whey, berries, peanut butter</div>
+          </div>
+          <div class="meal-card">
+            <div class="meal-time">SNACK 1</div>
+            <div class="meal-content">Jerky + fruit + water</div>
+          </div>
+          <div class="meal-card">
+            <div class="meal-time">LUNCH</div>
+            <div class="meal-content">Asada bowl, add extra rice + salsa + cheese</div>
+          </div>
+          <div class="meal-card">
+            <div class="meal-time">SNACK 2 (POST)</div>
+            <div class="meal-content">Chocolate milk + rice cakes + honey</div>
+          </div>
+          <div class="meal-card">
+            <div class="meal-time">DINNER</div>
+            <div class="meal-content">Rotisserie chicken, microwavable rice, bagged salad</div>
+          </div>
+        </div>
+        <p style="color: var(--gray); margin-top: 15px;">Catalyte during/after. Curcumin with meals.</p>
+      </div>
+      
+      <!-- Wednesday High Carb -->
+      <div class="day-card">
+        <div class="day-header">
+          <div class="day-title">WEDNESDAY (GAME-3) - HIGH CARBS</div>
+          <div class="day-type">Heavy Neural Day</div>
+        </div>
+        
+        <div class="meal-grid">
+          <div class="meal-card">
+            <div class="meal-time">BREAKFAST</div>
+            <div class="meal-content">Bagel + eggs + cheese, OJ</div>
+          </div>
+          <div class="meal-card">
+            <div class="meal-time">SNACK 1 (PRE-PRACTICE)</div>
+            <div class="meal-content">Banana + whey in water</div>
+          </div>
+          <div class="meal-card">
+            <div class="meal-time">LUNCH (POST)</div>
+            <div class="meal-content">Big rice + chicken bowl, add avocado</div>
+          </div>
+          <div class="meal-card">
+            <div class="meal-time">SNACK 2</div>
+            <div class="meal-content">Greek yogurt + cereal</div>
+          </div>
+          <div class="meal-card">
+            <div class="meal-time">DINNER</div>
+            <div class="meal-content">Teriyaki chicken, white rice, steamed veggies</div>
+          </div>
+        </div>
+        <p style="color: var(--gray); margin-top: 15px;">Salt heavy today. Catalyte in bottle. 40g whey + fruit post.</p>
+      </div>
+      
+      <!-- Thursday High→Med Carb -->
+      <div class="day-card">
+        <div class="day-header">
+          <div class="day-title">THURSDAY (GAME-2) - HIGH→MED CARBS</div>
+          <div class="day-type">Speed Day</div>
+        </div>
+        
+        <div class="meal-grid">
+          <div class="meal-card">
+            <div class="meal-time">BREAKFAST</div>
+            <div class="meal-content">Egg-and-rice bowl, fruit</div>
+          </div>
+          <div class="meal-card">
+            <div class="meal-time">SNACK 1</div>
+            <div class="meal-content">Cottage cheese + pineapple</div>
+          </div>
+          <div class="meal-card">
+            <div class="meal-time">LUNCH</div>
+            <div class="meal-content">Turkey sandwich on sourdough, chips, milk</div>
+          </div>
+          <div class="meal-card">
+            <div class="meal-time">SNACK 2 (POST-LIFT)</div>
+            <div class="meal-content">40g whey + pretzels</div>
+          </div>
+          <div class="meal-card">
+            <div class="meal-time">DINNER</div>
+            <div class="meal-content">Burrito bowl, double meat, extra rice, add guac if budget allows</div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Friday Pre-Game -->
+      <div class="day-card">
+        <div class="day-header">
+          <div class="day-title">FRIDAY (GAME-1) - MEDIUM CARBS</div>
+          <div class="day-type">Pre-Game</div>
+        </div>
+        
+        <div class="meal-grid">
+          <div class="meal-card">
+            <div class="meal-time">BREAKFAST</div>
+            <div class="meal-content">Omelet, white toast, fruit</div>
+          </div>
+          <div class="meal-card">
+            <div class="meal-time">SNACK 1</div>
+            <div class="meal-content">Rice cakes + peanut butter + honey</div>
+          </div>
+          <div class="meal-card">
+            <div class="meal-time">LUNCH</div>
+            <div class="meal-content">Chicken rice soup + sandwich</div>
+          </div>
+          <div class="meal-card">
+            <div class="meal-time">SNACK 2 (1-2 HR LATER)</div>
+            <div class="meal-content">Yogurt + granola</div>
+          </div>
+          <div class="meal-card">
+            <div class="meal-time">DINNER (EARLIER)</div>
+            <div class="meal-content">White rice, lean beef or chicken, cooked veggies, a little olive oil</div>
+          </div>
+        </div>
+        <p style="color: var(--gray); margin-top: 15px;">Hydrate steady. Light on veggies at night. Lower fiber.</p>
+      </div>
+      
+      <div class="info-box">
+        <h3>BUDGET MOVES (VISALIA COLLEGE LIFE)</h3>
+        <ul>
+          <li>Cafe bowls: Always <strong>double meat + extra rice</strong>, skip pricey extras</li>
+          <li>Rotisserie chicken + microwavable rice + frozen veg = 3 cheap dinners</li>
+          <li>Milk + whey = easy calories</li>
+          <li>PB&J, jerky, yogurt, bananas, cheese sticks</li>
+          <li><strong style="color: var(--red);">Allergies:</strong> Avoid walnuts and sunflower seeds</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Daily Anchors Tab -->
+  <div class="tab-content" id="daily-anchors">
+    <div class="card">
+      <h2 class="card-title">DAILY ANCHORS (DO THIS EVERY DAY)</h2>
+      
+      <div class="info-box">
+        <h3>SUPPLEMENTS (THORNE ONLY)</h3>
+        <ul>
+          <li><strong>Creatine:</strong> 10g AM + 10g PM</li>
+          <li><strong>D-5000:</strong> 1 cap with food</li>
+          <li><strong>Super EPA:</strong> 2-3 caps with meals</li>
+          <li><strong>Amino Complex:</strong> 1 scoop after hard work or at halftime</li>
+          <li><strong>Beta Alanine-SR:</strong> 2 tabs, 2×/day</li>
+          <li><strong>Catalyte:</strong> 1-2 scoops in water around practice</li>
+          <li><strong>Curcumin:</strong> 4 caps with meals (neck/back)</li>
+          <li><strong>Magnesium Bisglycinate:</strong> 1 scoop 30-60 min before bed</li>
+        </ul>
+      </div>
+      
+      <div class="info-box">
+        <h3>RECOVERY HABITS</h3>
+        <ul>
+          <li>Morning sun 10 min</li>
+          <li>Night: Guided Visualization</li>
+          <li>10 min soft tissue work</li>
+          <li>Magnesium before bed</li>
+          <li>Phone away at night</li>
+          <li>Room temperature 65-68°F</li>
+        </ul>
+      </div>
+      
+      <div class="info-box">
+        <h3>SODIUM + FLUIDS (SIMPLE RULES)</h3>
+        <ul>
+          <li>Clear pee ≠ goal. Aim pale yellow</li>
+          <li>Heavy sweater or heat: Add ½ tsp table salt to sports drink 1-2×/day</li>
+          <li>Scale weight pre/post practice. For each 1 lb lost, drink 24 oz over next 2 hr</li>
+          <li>Lose 2 lb = drink 48 oz extra over 2 hr</li>
+        </ul>
+      </div>
+      
+      <div class="warning-box">
+        <h3>WEEKLY CHECK-IN DM (SEND SUNDAY NIGHT)</h3>
+        <ol style="list-style: decimal; padding-left: 20px;">
+          <li>Team lift difficulty 1-10</li>
+          <li>Soreness spots</li>
+          <li>Energy 1-10</li>
+          <li>Weight trend</li>
+          <li>Is technical work clicking?</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bulletproofing Tab -->
+  <div class="tab-content" id="bulletproofing">
+    <div class="card">
+      <h2 class="card-title">BULLETPROOFING 15-MIN BLOCKS</h2>
+      <p style="color: var(--gray); margin-bottom: 20px;">Pick 1 per day. Stop if pain. Rotate to match hotspots.</p>
+      
+      <!-- Block A -->
+      <div class="day-card">
+        <div class="day-header">
+          <div class="day-title">BLOCK A - NECK + T-SPINE</div>
+          <div class="day-type">Starrett/Cressey</div>
+        </div>
+        
+        <div class="exercise-section">
+          <div class="exercise-item">
+            <span class="exercise-name">Chin Tuck Against Wall</span>
+            <span class="exercise-details">3×30-45s</span>
+          </div>
+          <div class="exercise-item">
+            <span class="exercise-name">Seated "Yes/No/Maybe" Isos</span>
+            <span class="exercise-details">2×10 each direction (light)</span>
+          </div>
+          <div class="exercise-item">
+            <span class="exercise-name">First-Rib Glide with Strap</span>
+            <span class="exercise-details">1-2 min/side</span>
+          </div>
+          <div class="exercise-item">
+            <span class="exercise-name">Foam Roller T-spine Extensions</span>
+            <span class="exercise-details">2×10</span>
+          </div>
+          <div class="exercise-item">
+            <span class="exercise-name">Open Books</span>
+            <span class="exercise-details">2×8/side</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Block B -->
+      <div class="day-card">
+        <div class="day-header">
+          <div class="day-title">BLOCK B - LOW BACK + CORE ANTI-FLEXION</div>
+          <div class="day-type">McGill/Cressey</div>
+        </div>
+        
+        <div class="exercise-section">
+          <div class="exercise-item">
+            <span class="exercise-name">Curl-up</span>
+            <span class="exercise-details">3×10 with 2s hold</span>
+          </div>
+          <div class="exercise-item">
+            <span class="exercise-name">Side Plank</span>
+            <span class="exercise-details">3×30-45s/side</span>
+          </div>
+          <div class="exercise-item">
+            <span class="exercise-name">Bird Dog</span>
+            <span class="exercise-details">3×8/side with 2s squeeze</span>
+          </div>
+          <div class="exercise-item">
+            <span class="exercise-name">Hip Flexor Couch Stretch</span>
+            <span class="exercise-details">1-2 min/side</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Block C -->
+      <div class="day-card">
+        <div class="day-header">
+          <div class="day-title">BLOCK C - ANKLE/CALF + HIP ER</div>
+          <div class="day-type">Starrett/Ben Patrick</div>
+        </div>
+        
+        <div class="exercise-section">
+          <div class="exercise-item">
+            <span class="exercise-name">Knee-to-Wall Dorsiflexion</span>
+            <span class="exercise-details">2×10/side slow</span>
+          </div>
+          <div class="exercise-item">
+            <span class="exercise-name">Banded Ankle Mobs</span>
+            <span class="exercise-details">1-2 min/side</span>
+          </div>
+          <div class="exercise-item">
+            <span class="exercise-name">90/90 ER Holds</span>
+            <span class="exercise-details">2×45s/side</span>
+          </div>
+          <div class="exercise-item">
+            <span class="exercise-name">Calf Eccentric Lowers</span>
+            <span class="exercise-details">2×12/side</span>
+          </div>
+          <div class="exercise-item">
+            <span class="exercise-name">Short Foot</span>
+            <span class="exercise-details">2×10</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Extra Work Tab -->
+  <div class="tab-content" id="extra-work">
+    <div class="card">
+      <h2 class="card-title">EXTRA WORK MENUS (10-15 MIN)</h2>
+      <p style="color: var(--gray); margin-bottom: 20px;">Respect team lift fatigue. Short on time → pick the one that solves the biggest need.</p>
+      
+      <!-- Menu A -->
+      <div class="day-card">
+        <div class="day-header">
+          <div class="day-title">A - POSTERIOR CHAIN</div>
+        </div>
+        <ul>
+          <li>Reverse Hyper 3×20</li>
+          <li>Nordic eccentric 3×5</li>
+          <li>Single Leg RDL 2×12/side</li>
+          <li>Band Pull-Through 2×25</li>
+        </ul>
+      </div>
+      
+      <!-- Menu B -->
+      <div class="day-card">
+        <div class="day-header">
+          <div class="day-title">B - CORE</div>
+        </div>
+        <ul>
+          <li>Pallof Press 3×12/side</li>
+          <li>Suitcase Carry 3×40 yd/side</li>
+          <li>Ab Wheel 3×8-12</li>
+          <li>Hanging Knee Raise 2×15</li>
+        </ul>
+      </div>
+      
+      <!-- Menu C -->
+      <div class="day-card">
+        <div class="day-header">
+          <div class="day-title">C - UPPER ARMOR</div>
+        </div>
+        <ul>
+          <li>Face Pull 3×25</li>
+          <li>DB Shoulder Complex 3×8</li>
+          <li>Triceps + Biceps 3×20</li>
+          <li>Neck Harness 2×20*</li>
+        </ul>
+        <p style="color: var(--gray); margin-top: 10px; font-style: italic;">*If neck talks, swap Neck Harness for chin-tuck iso 3×30-45s</p>
+      </div>
+      
+      <!-- Menu D -->
+      <div class="day-card">
+        <div class="day-header">
+          <div class="day-title">D - POWER (LOW IMPACT)</div>
+        </div>
+        <ul>
+          <li>Med Ball Slam 4×5</li>
+          <li>Box Jump 4×3</li>
+          <li>KB Swing 3×15</li>
+          <li>+ 1 power move if time</li>
+        </ul>
+      </div>
+      
+      <div class="info-box">
+        <h3>ROTATION RULE</h3>
+        <ul>
+          <li><strong>Game-3 (Wednesday):</strong> Use D + A</li>
+          <li><strong>Game-2 (Thursday):</strong> Use B + C</li>
+          <li><strong>Game+2 (Monday):</strong> Use A + C</li>
+        </ul>
+      </div>
+      
+      <div class="info-box">
+        <h3>DRILL PICKS (POST-PRACTICE 15 MIN, CHOOSE 2 DAILY)</h3>
+        <p>Match your goals: Add pop/power, Pass-pro focus, Run-block finish</p>
+        <ul>
+          <li>Strike timing & aim</li>
+          <li>Inside-counter recovery</li>
+          <li>Run-block footwork (reach/drive/down/pull)</li>
+        </ul>
+        <p style="color: var(--gray); margin-top: 10px; font-style: italic;">Stick to the VLV library. No technique coaching here. Quality > volume.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Day Tab -->
+  <div class="tab-content" id="game-day">
+    <div class="card">
+      <h2 class="card-title">SATURDAY - GAME DAY PROTOCOL</h2>
+      
+      <div class="info-box">
+        <h3>LOCKER ROOM</h3>
+        <ul>
+          <li>Visualization + activation breathwork + dynamic warmup</li>
+          <li><strong>Caffeine (if you use it):</strong> 100-200mg 60 min pre. No new PR doses</li>
+          <li><strong>Electrolytes:</strong> Catalyte in the 2 hr pre-kick window. Add a pinch of salt</li>
+          <li><strong>Halftime:</strong> Electrolytes + Amino Complex 15g</li>
+        </ul>
+      </div>
+      
+      <div class="day-card">
+        <div class="day-header">
+          <div class="day-title">GAME DAY NUTRITION</div>
+        </div>
+        
+        <div class="meal-grid">
+          <div class="meal-card">
+            <div class="meal-time">3 HR PRE</div>
+            <div class="meal-content">Big meal = complex carbs + ~30g protein<br>
+            Example: White rice + chicken thighs + banana + water with Catalyte</div>
+          </div>
+          <div class="meal-card">
+            <div class="meal-time">1 HR PRE</div>
+            <div class="meal-content">20g whey + simple carbs (chews or applesauce)</div>
+          </div>
+          <div class="meal-card">
+            <div class="meal-time">DURING</div>
+            <div class="meal-content">Water sips. If hot, add Catalyte</div>
+          </div>
+          <div class="meal-card">
+            <div class="meal-time">POST GAME</div>
+            <div class="meal-content">40g protein + easy carbs within 30 min</div>
+          </div>
+        </div>
+        
+        <div class="warning-box">
+          <h3>CREATINE ON GAME DAY</h3>
+          <p><strong>5g AM + 25g 3 hr pre-kick</strong></p>
+        </div>
+      </div>
+      
+      <div class="card">
+        <h2 class="card-title">RETURN-TO-PLAY GUARDRAILS (NECK + LOW BACK)</h2>
+        <ul>
+          <li>Start each set with a brace and neutral neck</li>
+          <li>No grinding reps. Stop with 2-3 reps in the tank</li>
+          <li>If neck twinges on any load, swap to iso holds 30-45s or machines</li>
+          <li>Keep loaded spine work after practice, not before</li>
+        </ul>
+      </div>
+      
+      <div class="card">
+        <h2 class="card-title">GAME-WEEK GOALS TIED TO YOU</h2>
+        <ol style="list-style: decimal; padding-left: 20px;">
+          <li><strong>Pop/power:</strong> Game-3 neural micro-dose + D menu</li>
+          <li><strong>Pass-pro:</strong> Post-practice drill picks on timing, inside-counter recovery, independent hands</li>
+          <li><strong>Run-finish:</strong> Posterior chain work, ankle/hip ER mobility, short burst sleds</li>
+        </ol>
+      </div>
+    </div>
+    
+    <div style="text-align: center; margin-top: 30px; padding: 20px; background: linear-gradient(135deg, var(--yellow) 0%, var(--gold) 100%); border-radius: 10px;">
+      <h3 style="color: var(--black); font-family: 'Bebas Neue', sans-serif; font-size: 2em; letter-spacing: 2px; margin-bottom: 10px;">BUILT TO WIN YOUR JOB BACK!</h3>
+      <p style="color: var(--black); font-weight: bold;">Simple, tight, and repeatable • DM VLV with questions</p>
+    </div>
+  </div>
+
+</main>
+
+<script>
+function showTab(tabName) {
+  // Hide all tabs
+  const tabs = document.querySelectorAll('.tab-content');
+  tabs.forEach(tab => {
+    tab.classList.remove('active');
+  });
+  
+  // Show selected tab
+  document.getElementById(tabName).classList.add('active');
+  
+  // Update nav buttons
+  const buttons = document.querySelectorAll('.nav-btn');
+  buttons.forEach(btn => {
+    btn.classList.remove('active');
+  });
+  
+  // Find and activate clicked button
+  event.target.classList.add('active');
+  
+  // Scroll to top
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
